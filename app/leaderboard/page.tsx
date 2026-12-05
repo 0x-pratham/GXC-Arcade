@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import {
   getGlobalLeaderboard,
-  getAwsLeaderboard,
+  getPromptWarsLeaderboard,
 } from "../../lib/actions";
 import {
   Trophy,
@@ -16,7 +16,7 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 
-type Tab = "overall" | "aws";
+type Tab = "overall" | "promptwars";
 
 export default function LeaderboardPage() {
   const [activeTab, setActiveTab] = useState<Tab>("overall");
@@ -35,7 +35,7 @@ export default function LeaderboardPage() {
         const data =
           activeTab === "overall"
             ? await getGlobalLeaderboard()
-            : await getAwsLeaderboard();
+            : await getPromptWarsLeaderboard();
 
         if (!cancelled) {
           setLeaders(data ?? []);
@@ -98,15 +98,15 @@ export default function LeaderboardPage() {
             </button>
 
             <button
-              onClick={() => setActiveTab("aws")}
+              onClick={() => setActiveTab("promptwars")}
               className={`flex flex-1 items-center justify-center gap-2 rounded-xl px-3 py-3 text-sm font-bold transition-all ${
-                activeTab === "aws"
+                activeTab === "promptwars"
                   ? "bg-[#5f2396] text-white shadow-md"
                   : "text-[#220849]/60 hover:bg-[#f4effc]"
               }`}
             >
               <Cloud size={18} />
-              AWS Cloud Quest
+              GXC × PromptWars
             </button>
           </div>
         </div>
@@ -140,7 +140,7 @@ export default function LeaderboardPage() {
             </div>
           ) : leaders.length === 0 ? (
             <div className="text-center py-20">
-              {activeTab === "aws" ? (
+              {activeTab === "promptwars" ? (
                 <Cloud
                   size={48}
                   className="mx-auto text-[#c7a6f3] mb-4"
@@ -157,17 +157,17 @@ export default function LeaderboardPage() {
               </p>
 
               <p className="text-[#220849]/60 mt-2">
-                {activeTab === "aws"
-                  ? "Play AWS Cloud Quest and claim the first rank!"
+                {activeTab === "promptwars"
+                  ? "Play GXC × PromptWars and claim the first rank!"
                   : "Be the first to set a record!"}
               </p>
 
-              {activeTab === "aws" && (
+              {activeTab === "promptwars" && (
                 <Link
-                  href="/aws-quiz"
+                  href="/promptwars"
                   className="inline-flex mt-6 rounded-xl bg-[#5f2396] px-6 py-3 font-bold text-white transition hover:bg-[#220849]"
                 >
-                  Play AWS Cloud Quest
+                  Play GXC × PromptWars
                 </Link>
               )}
             </div>
@@ -216,7 +216,7 @@ export default function LeaderboardPage() {
                   "Anonymous Player";
 
                 const totalScore =
-                  activeTab === "aws"
+                  activeTab === "promptwars"
                     ? player.score
                     : player.total_score;
 
@@ -245,8 +245,8 @@ export default function LeaderboardPage() {
                         <div className="flex items-center gap-1.5 text-xs font-bold text-[#220849]/50 uppercase tracking-wider mt-1">
                           <Gamepad2 size={12} />
 
-                          {activeTab === "aws"
-                            ? "AWS Cloud Quest"
+                          {activeTab === "promptwars"
+                            ? "GXC × PromptWars"
                             : `${player.games_played} ${
                                 player.games_played === 1
                                   ? "Module"
@@ -258,7 +258,7 @@ export default function LeaderboardPage() {
 
                     <div className="flex shrink-0 flex-col items-end text-right">
                       <span className="text-[10px] font-mono font-bold text-[#220849]/40 uppercase tracking-widest mb-1">
-                        {activeTab === "aws"
+                        {activeTab === "promptwars"
                           ? "Best Score"
                           : "Total Score"}
                       </span>
@@ -273,7 +273,7 @@ export default function LeaderboardPage() {
                         {Number(totalScore ?? 0).toLocaleString()}
                       </span>
 
-                      {activeTab === "aws" && (
+                      {activeTab === "promptwars" && (
                         <span className="mt-1 text-xs text-[#220849]/50">
                           / 20 questions
                         </span>
@@ -288,12 +288,12 @@ export default function LeaderboardPage() {
 
         {/* Footer */}
         <div className="mt-12 flex flex-wrap justify-center gap-3">
-          {activeTab === "aws" && (
+          {activeTab === "promptwars" && (
             <Link
-              href="/aws-quiz"
+              href="/promptwars"
               className="rounded-xl bg-[#5f2396] hover:bg-[#220849] text-white px-6 py-4 font-bold transition-all shadow-lg"
             >
-              Play AWS Cloud Quest
+              Play GXC × PromptWars
             </Link>
           )}
 

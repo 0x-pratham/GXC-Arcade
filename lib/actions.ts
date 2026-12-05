@@ -222,11 +222,11 @@ export async function getAllDetailedScores() {
   return data;
 }
 
-export async function getAwsLeaderboard() {
-  const { data, error } = await supabase.rpc("get_public_aws_leaderboard");
+export async function getPromptWarsLeaderboard() {
+  const { data, error } = await supabase.rpc("get_public_promptwars_leaderboard");
   if (error) {
-    console.error("Error fetching public AWS leaderboard:", { message: error.message, code: error.code, details: error.details, hint: error.hint });
-    throw new Error(`AWS leaderboard request failed (${error.code ?? "unknown"}): ${error.message}`);
+    console.error("Error fetching public PromptWars leaderboard:", { message: error.message, code: error.code, details: error.details, hint: error.hint });
+    throw new Error(`PromptWars leaderboard request failed (${error.code ?? "unknown"}): ${error.message}`);
   }
   return data ?? [];
 }

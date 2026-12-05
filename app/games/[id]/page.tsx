@@ -50,10 +50,18 @@ function GamePlayerContent() {
           return;
         }
 
-        if (data?.title === "AWS Cloud Quest") {
-          router.replace("/aws-quiz");
-          return;
-        }
+        if (
+  data?.id === "a3f7c9e2-6b41-4d85-9a20-7c1f5e8b2d64" ||
+  data?.title?.trim().toLowerCase() === "gxc × promptwars"
+) {
+  router.replace("/promptwars");
+  return;
+}
+
+if (data?.title === "AWS Cloud Quest") {
+  router.replace("/promptwars");
+  return;
+}
 
         setGame(data);
       } catch (error) {
