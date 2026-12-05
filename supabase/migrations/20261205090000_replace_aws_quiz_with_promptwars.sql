@@ -1,13 +1,14 @@
 -- Replace AWS Cloud Quest in the active arcade catalog while preserving its historical scores.
 -- PromptWars receives a distinct game ID so old AWS scores never appear on its leaderboard.
 insert into public.games (id, title, description, thumbnail_url, is_active)
-values (
+select
   'a3f7c9e2-6b41-4d85-9a20-7c1f5e8b2d64'::uuid,
   'GXC × PromptWars',
   'A 20-question challenge covering AI vibe coding, cyber security, Git and GitHub, and hackathon skills.',
-  null,
+  aws_game.thumbnail_url,
   true
-)
+from public.games as aws_game
+where aws_game.id = '796aac6a-6cd4-48c6-af90-518bab836a84'::uuid
 on conflict (id) do update
 set title = excluded.title,
     description = excluded.description,
